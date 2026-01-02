@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndiScope - Interactive India Map</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="map-container">
+            <svg id="indiaMap" viewBox="0 0 1000 1100" class="india-svg">
+                <defs>
+                    <linearGradient id="oceanGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#dbeafe" />
+                        <stop offset="100%" stop-color="#bfdbfe" />
+                    </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="1000" height="1100" fill="url(#oceanGradient)" opacity="0.3" />
+            </svg>
+        </div>
+
+        <div class="info-badge">
+            <div class="pulse-dot"></div>
+            <span id="stateCount">36 States & Union Territories Available</span>
+        </div>
+    </div>
+
+    <!-- State Popup -->
+    <div id="statePopup" class="popup-overlay hidden">
+        <div class="popup-backdrop"></div>
+        <div class="popup-content">
+            <button class="close-btn" id="closePopup">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="popup-body">
+                <h2 id="stateName" class="state-title"></h2>
+                <div class="capital-info">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Capital: <span id="stateCapital"></span></span>
+                </div>
+                <div class="famous-section">
+                    <div class="section-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="8" r="7"></circle>
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                        </svg>
+                        <h3>Famous For</h3>
+                    </div>
+                    <ul id="famousList" class="famous-list"></ul>
+                </div>
+                <div class="district-info">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Total Districts: <strong id="districtCount"></strong></span>
+                </div>
+                <button id="viewDistrictsBtn" class="view-districts-btn">View All Districts</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Districts Popup -->
+    <div id="districtsPopup" class="popup-overlay hidden">
+        <div class="popup-backdrop"></div>
+        <div class="popup-content districts-popup">
+            <div class="popup-header">
+                <button class="close-btn" id="closeDistricts">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <button class="back-btn" id="backToState">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    Back to State Info
+                </button>
+                <h2 id="districtStateName" class="state-title"></h2>
+                <p id="districtCountText" class="district-subtitle"></p>
+            </div>
+            <div class="districts-grid" id="districtsList"></div>
+        </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="tooltip hidden"></div>
+    <div id="capitalTooltip" class="capital-tooltip hidden"></div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

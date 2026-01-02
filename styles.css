@@ -1,0 +1,404 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: linear-gradient(135deg, #faf5ff 0%, #eff6ff 50%, #eef2ff 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.map-container {
+    width: 100%;
+    max-width: 1400px;
+    height: calc(100vh - 100px);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.india-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.15));
+}
+
+.state-path {
+    fill: #d1d5db;
+    stroke: white;
+    stroke-width: 2;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.state-path:hover,
+.state-path.selected {
+    stroke-width: 3;
+    filter: drop-shadow(0 0 12px rgba(147, 51, 234, 0.6));
+}
+
+.capital-marker {
+    fill: #dc2626;
+    stroke: white;
+    stroke-width: 1.5;
+    cursor: pointer;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    transition: all 0.2s ease;
+}
+
+.capital-marker:hover {
+    r: 7;
+    filter: drop-shadow(0 4px 8px rgba(220, 38, 38, 0.5));
+}
+
+.island-group {
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.island-group:hover {
+    opacity: 1;
+}
+
+.info-badge {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 9999px;
+    padding: 12px 24px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.pulse-dot {
+    width: 12px;
+    height: 12px;
+    background: #9333ea;
+    border-radius: 50%;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.info-badge span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.tooltip,
+.capital-tooltip {
+    position: fixed;
+    background: linear-gradient(135deg, #9333ea 0%, #3b82f6 100%);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+    z-index: 1000;
+    white-space: nowrap;
+}
+
+.capital-tooltip {
+    background: #dc2626;
+    padding: 8px 16px;
+    font-size: 12px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.popup-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+}
+
+.popup-content {
+    position: relative;
+    background: linear-gradient(to bottom right, white, #f9fafb);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    max-width: 672px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: hidden;
+}
+
+.popup-content.districts-popup {
+    max-width: 896px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 8px;
+    border-radius: 9999px;
+    background: #f3f4f6;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    z-index: 10;
+}
+
+.close-btn:hover {
+    background: #e5e7eb;
+}
+
+.close-btn svg {
+    display: block;
+    color: #4b5563;
+}
+
+.popup-body {
+    padding: 32px;
+    overflow-y: auto;
+    max-height: 90vh;
+}
+
+.state-title {
+    font-size: 36px;
+    font-weight: bold;
+    color: #1f2937;
+    margin-bottom: 8px;
+}
+
+.capital-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #9333ea;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 24px;
+}
+
+.capital-info svg {
+    flex-shrink: 0;
+}
+
+.famous-section {
+    margin-bottom: 24px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.section-title svg {
+    color: #ea580c;
+}
+
+.section-title h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.famous-list {
+    list-style: none;
+}
+
+.famous-list li {
+    display: flex;
+    align-items: start;
+    gap: 8px;
+    color: #4b5563;
+    margin-bottom: 8px;
+}
+
+.famous-list li::before {
+    content: "•";
+    color: #9333ea;
+    font-weight: bold;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.district-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    color: #4b5563;
+}
+
+.district-info svg {
+    color: #3b82f6;
+    flex-shrink: 0;
+}
+
+.district-info strong {
+    color: #1f2937;
+}
+
+.view-districts-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #9333ea 0%, #3b82f6 100%);
+    color: white;
+    font-weight: 600;
+    padding: 16px 24px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 15px -3px rgba(147, 51, 234, 0.3);
+}
+
+.view-districts-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 25px -5px rgba(147, 51, 234, 0.4);
+}
+
+.popup-header {
+    position: sticky;
+    top: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 24px;
+    border-bottom: 1px solid #e5e7eb;
+    z-index: 10;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #9333ea;
+    font-weight: 500;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 16px;
+    transition: color 0.2s ease;
+}
+
+.back-btn:hover {
+    color: #7c3aed;
+}
+
+.district-subtitle {
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+.districts-grid {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    overflow-y: auto;
+    max-height: calc(90vh - 150px);
+}
+
+.district-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f3f4f6;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.district-card:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+}
+
+.district-card-content {
+    display: flex;
+    align-items: start;
+    gap: 12px;
+}
+
+.district-card-content svg {
+    color: #9333ea;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.district-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1f2937;
+    margin-bottom: 4px;
+}
+
+.district-info-text {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .map-container {
+        height: calc(100vh - 80px);
+        padding: 20px;
+        border-radius: 16px;
+    }
+    
+    .popup-content {
+        max-width: 100%;
+        margin: 0 10px;
+    }
+    
+    .districts-grid {
+        grid-template-columns: 1fr;
+    }
+}
